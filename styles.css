@@ -25,7 +25,7 @@ body {
 
 .eyebrow {
   margin: 0 0 6px;
-  color: #83b9d7;
+  color: #05164d;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -50,8 +50,8 @@ h1 {
   min-height: 40px;
   border: 1px solid rgba(5, 22, 77, 0.18);
   border-radius: 12px;
-  background: #05164d;
-  color: #fff;
+  background: #fff;
+  color: #05164d;
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -59,14 +59,14 @@ h1 {
 }
 
 .airport-tabs button:hover {
-  background: #0a2a78;
-  color: #fff;
+  background: #eef2f8;
+  color: #05164d;
 }
 
 .airport-tabs button[aria-pressed="true"] {
   border-color: #05164d;
-  background: #05164d;
-  color: #fff;
+  background: #e1e7f2;
+  color: #05164d;
 }
 
 .time-picker {
@@ -78,38 +78,38 @@ h1 {
   margin-bottom: 8px;
   border: 1px solid rgba(5, 22, 77, 0.18);
   border-radius: 14px;
-  background: #05164d;
+  background: #fff;
   padding: 8px 12px;
 }
 
 .time-picker label {
-  color: #fff;
+  color: #05164d;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
 .time-picker input {
   max-width: 100%;
-  border: 1px solid rgba(173, 205, 226, 0.24);
+  border: 1px solid rgba(5, 22, 77, 0.24);
   border-radius: 9px;
-  background: #0a2a78;
-  color: #f4f7fb;
+  background: #fff;
+  color: #05164d;
   padding: 6px 8px;
   font: inherit;
 }
 
 .time-picker select {
   max-width: 100%;
-  border: 1px solid rgba(173, 205, 226, 0.24);
+  border: 1px solid rgba(5, 22, 77, 0.24);
   border-radius: 9px;
-  background: #0a2a78;
-  color: #f4f7fb;
+  background: #fff;
+  color: #05164d;
   padding: 6px 8px;
   font: inherit;
 }
 
 .refresh-note {
-  color: #c5d0ef;
+  color: #05164d;
   font-size: 0.7rem;
 }
 
@@ -121,18 +121,18 @@ h1 {
 }
 
 .source a {
-  color: #83b9d7;
+  color: #05164d;
 }
 
 .weather {
   min-height: 0;
   border: 1px solid rgba(5, 22, 77, 0.18);
   border-radius: 24px;
-  background: #05164d;
+  background: #fff;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(16px);
   padding: clamp(12px, 2vw, 24px);
-  color: #f4f7fb;
+  color: #05164d;
 }
 
 .loading,
@@ -140,7 +140,7 @@ h1 {
   min-height: 240px;
   display: grid;
   place-items: center;
-  color: #aec0d2;
+  color: #05164d;
   text-align: center;
 }
 
@@ -150,18 +150,18 @@ h1 {
   align-items: end;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(173, 205, 226, 0.12);
+  border-bottom: 1px solid rgba(5, 22, 77, 0.12);
 }
 
 .airport-name {
   margin: 0 0 8px;
-  color: #9bb1c5;
+  color: #05164d;
   font-size: 0.9rem;
 }
 
 .forecast-time-label {
   margin: 0 0 10px;
-  color: #83b9d7;
+  color: #05164d;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -212,7 +212,7 @@ h1 {
 
 .condition {
   margin: 12px 0 0;
-  color: #d8e8f4;
+  color: #05164d;
   font-size: 1rem;
   font-weight: 700;
 }
@@ -231,13 +231,14 @@ h1 {
 
 .detail {
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.09);
+  background: #f3f5f8;
+  border: 1px solid rgba(5, 22, 77, 0.10);
   padding: 8px 10px;
 }
 
 .detail span {
   display: block;
-  color: #91a7bb;
+  color: #05164d;
   font-size: 0.68rem;
   margin-bottom: 5px;
 }
@@ -248,7 +249,7 @@ h1 {
 
 .section-title {
   margin: 0 0 8px;
-  color: #d8e8f4;
+  color: #05164d;
   font-size: 0.9rem;
 }
 
@@ -267,10 +268,10 @@ h1 {
   flex: 0 0 78px;
   justify-items: center;
   gap: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(5, 22, 77, 0.16);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f4f7fb;
+  background: #f3f5f8;
+  color: #05164d;
   padding: 8px 4px;
   font: inherit;
   cursor: pointer;
@@ -278,12 +279,12 @@ h1 {
 }
 
 .hour-card:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: #e8edf4;
 }
 
 .hour-card[aria-pressed="true"] {
-  border-color: #72c6ea;
-  background: rgba(114, 198, 234, 0.16);
+  border-color: #05164d;
+  background: #e1e7f2;
 }
 
 .hour-card--cold {
@@ -296,7 +297,7 @@ h1 {
 
 .hour-time,
 .hour-rain {
-  color: #91a7bb;
+  color: #05164d;
   font-size: 0.66rem;
   white-space: nowrap;
 }
@@ -317,15 +318,15 @@ h1 {
 }
 
 .hour-alert.alert-red {
-  color: #ff9aa1;
+  color: #a92f3b;
 }
 
 .hour-alert.alert-green {
-  color: #9ee2b3;
+  color: #2f7d4a;
 }
 
 .hour-alert.alert-cold {
-  color: #ffd08f;
+  color: #8b5a24;
 }
 
 .forecast {
@@ -336,13 +337,14 @@ h1 {
 
 .forecast-day {
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
+  background: #f3f5f8;
+  border: 1px solid rgba(5, 22, 77, 0.10);
   padding: 8px 4px;
   text-align: center;
 }
 
 .forecast-day .day {
-  color: #91a7bb;
+  color: #05164d;
   font-size: 0.68rem;
 }
 

@@ -41,8 +41,9 @@ h1 {
 
 .airport-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: 1fr;
   gap: 6px;
+  width: min(220px, 100%);
   margin-bottom: 8px;
 }
 

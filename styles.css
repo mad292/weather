@@ -153,6 +153,17 @@ h1 {
   border-bottom: 1px solid rgba(5, 22, 77, 0.12);
 }
 
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 38%) minmax(0, 62%);
+  gap: 16px;
+  align-items: start;
+}
+
+.hourly-overview {
+  min-width: 0;
+}
+
 .airport-name {
   margin: 0 0 8px;
   color: #05164d;
@@ -210,6 +221,14 @@ h1 {
   letter-spacing: -0.08em;
 }
 
+.current-weather .temperature {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+}
+
+.current-weather .weather-icon {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+}
+
 .condition {
   margin: 12px 0 0;
   color: #05164d;
@@ -224,7 +243,7 @@ h1 {
 
 .details {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 12px 0 16px;
 }
@@ -265,7 +284,7 @@ h1 {
 
 .hour-card {
   display: grid;
-  flex: 0 0 78px;
+  flex: 0 0 84px;
   justify-items: center;
   gap: 4px;
   border: 1px solid rgba(5, 22, 77, 0.16);
@@ -366,6 +385,10 @@ h1 {
 }
 
 @media (max-width: 620px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+
   .time-picker {
     align-items: stretch;
     flex-direction: column;

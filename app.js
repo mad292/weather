@@ -233,35 +233,41 @@ function renderWeather(code, data) {
     .join("");
 
   weatherContainer.innerHTML = `
-    <div class="weather-now">
-      <div>
-        <p class="airport-name">${airport.name} · ${code}</p>
-        <p class="forecast-time-label">${displayDate} · ${time} Uhr</p>
-        <p class="temperature">${Math.round(hourly.temperature_2m[hourIndex])}°</p>
-        <p class="condition">${condition}</p>
+    <div class="overview-layout">
+      <div class="current-weather">
+        <div class="weather-now">
+          <div>
+            <p class="airport-name">${airport.name} · ${code}</p>
+            <p class="forecast-time-label">${displayDate} · ${time} Uhr</p>
+            <p class="temperature">${Math.round(hourly.temperature_2m[hourIndex])}°</p>
+            <p class="condition">${condition}</p>
+          </div>
+          <div class="weather-icon" aria-hidden="true">${icon}</div>
+        </div>
+        ${
+          selectedAlerts.length
+            ? `<div class="weather-alerts" role="status">${selectedAlerts
+                .map(
+                  ({ message, className }) =>
+                    `<div class="weather-alert ${className}">${message}<span>${Math.round(selectedTemperature)} °C um ${time} Uhr</span></div>`,
+                )
+                .join("")}</div>`
+            : ""
+        }
+        <div class="details">
+          <div class="detail"><span>Gefühlt</span><strong>${Math.round(hourly.apparent_temperature[hourIndex])}°C</strong></div>
+          <div class="detail"><span>Luftfeuchtigkeit</span><strong>${hourly.relative_humidity_2m[hourIndex]}%</strong></div>
+          <div class="detail"><span>Wind</span><strong>${Math.round(hourly.wind_speed_10m[hourIndex])} km/h</strong></div>
+          <div class="detail"><span>Niederschlag</span><strong>${hourly.precipitation[hourIndex]} mm</strong></div>
+          <div class="detail"><span>Regenrisiko</span><strong>${hourly.precipitation_probability[hourIndex]}%</strong></div>
+          <div class="detail"><span>Aktualisiert</span><strong>${new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" }).format(lastWeatherUpdatedAt)} Uhr</strong></div>
+        </div>
       </div>
-      <div class="weather-icon" aria-hidden="true">${icon}</div>
+      <div class="hourly-overview">
+        <h2 class="section-title">Stundenübersicht · ${displayDate}</h2>
+        <div class="hourly-forecast" aria-label="Stündliche Vorhersage für ${displayDate}">${hourlyForecast}</div>
+      </div>
     </div>
-    ${
-      selectedAlerts.length
-        ? `<div class="weather-alerts" role="status">${selectedAlerts
-            .map(
-              ({ message, className }) =>
-                `<div class="weather-alert ${className}">${message}<span>${Math.round(selectedTemperature)} °C um ${time} Uhr</span></div>`,
-            )
-            .join("")}</div>`
-        : ""
-    }
-    <div class="details">
-      <div class="detail"><span>Gefühlt</span><strong>${Math.round(hourly.apparent_temperature[hourIndex])}°C</strong></div>
-      <div class="detail"><span>Luftfeuchtigkeit</span><strong>${hourly.relative_humidity_2m[hourIndex]}%</strong></div>
-      <div class="detail"><span>Wind</span><strong>${Math.round(hourly.wind_speed_10m[hourIndex])} km/h</strong></div>
-      <div class="detail"><span>Niederschlag</span><strong>${hourly.precipitation[hourIndex]} mm</strong></div>
-      <div class="detail"><span>Regenrisiko</span><strong>${hourly.precipitation_probability[hourIndex]}%</strong></div>
-      <div class="detail"><span>Aktualisiert</span><strong>${new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" }).format(lastWeatherUpdatedAt)} Uhr</strong></div>
-    </div>
-    <h2 class="section-title">Stundenübersicht · ${displayDate}</h2>
-    <div class="hourly-forecast" aria-label="Stündliche Vorhersage für ${displayDate}">${hourlyForecast}</div>
     <h2 class="section-title">4-Tage-Vorschau</h2>
     <div class="forecast" aria-label="4-Tage-Vorschau">${forecast}</div>
   `;

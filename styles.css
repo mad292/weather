@@ -311,21 +311,27 @@ h1 {
 }
 
 .hour-alert {
-  font-size: 0.56rem;
+  width: 100%;
+  border-radius: 6px;
+  padding: 3px 2px;
+  font-size: 0.58rem;
   font-weight: 800;
   line-height: 1.15;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hour-alert.alert-red {
+  background: #fdecee;
   color: #a92f3b;
 }
 
 .hour-alert.alert-green {
+  background: #eaf5ed;
   color: #2f7d4a;
 }
 
 .hour-alert.alert-cold {
+  background: #fff1df;
   color: #8b5a24;
 }
 

@@ -334,6 +334,22 @@ h1 {
   font-size: 1rem;
 }
 
+.hour-day-divider {
+  flex: 0 0 110px;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #05164d;
+  border-radius: 14px;
+  background: #e1e7f2;
+  color: #05164d;
+  padding: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
 .hour-alert {
   width: 100%;
   border-radius: 6px;

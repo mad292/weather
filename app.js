@@ -25,7 +25,6 @@ function toLocalDateTimeValue(date) {
 function updateForecastWindow() {
   const firstForecastHour = new Date();
   firstForecastHour.setMinutes(0, 0, 0);
-  firstForecastHour.setHours(firstForecastHour.getHours() + 1);
   forecastTimeInput.min = toLocalDateTimeValue(firstForecastHour);
 
   const today = new Date();
@@ -187,16 +186,32 @@ function renderWeather(code, data) {
     month: "long",
   }).format(new Date(`${date}T12:00:00`));
 
+  const startHour =
+    date === forecastTimeInput.min.slice(0, 10)
+      ? forecastTimeInput.min
+      : `${date}T00:00`;
+  let previousHourDate = "";
   const hourlyForecast = data.hourly.time
     .map((hour, index) => ({ hour, index }))
-    .filter(({ hour }) => hour.startsWith(`${date}T`))
+    .filter(({ hour }) => hour >= startHour && hour <= forecastTimeInput.max)
     .map(({ hour, index }) => {
       const hourLabel = hour.slice(-5);
+      const hourDate = hour.slice(0, 10);
       const [hourCondition, hourIcon] = weatherDescription(hourly.weather_code[index]);
       const temperature = hourly.temperature_2m[index];
       const alerts = temperatureAlerts(temperature);
       const alertLabels = alerts.map(({ message }) => message).join(", ");
+      const dayDivider =
+        hourDate !== previousHourDate
+          ? `<div class="hour-day-divider" data-divider-date="${hourDate}">${new Intl.DateTimeFormat("de-DE", {
+              weekday: "short",
+              day: "numeric",
+              month: "long",
+            }).format(new Date(`${hourDate}T12:00:00`))}</div>`
+          : "";
+      previousHourDate = hourDate;
       return `
+        ${dayDivider}
         <button
           class="hour-card ${temperature < 5 ? "hour-card--cold" : ""}"
           type="button"
@@ -267,6 +282,53 @@ function renderWeather(code, data) {
     <h2 class="section-title">4-Tage-Vorschau</h2>
     <div class="forecast" aria-label="4-Tage-Vorschau">${forecast}</div>
   `;
+
+  const hourlyScroller = weatherContainer.querySelector(".hourly-forecast");
+  if (hourlyScroller) {
+    window.requestAnimationFrame(() => {
+      if (date === forecastTimeInput.min.slice(0, 10)) {
+        hourlyScroller.scrollLeft = 0;
+      } else {
+        const selectedCard = Array.from(
+          hourlyScroller.querySelectorAll("[data-forecast-hour]"),
+        ).find((card) => card.dataset.forecastHour === `${date}T${time}`);
+        if (selectedCard) {
+          hourlyScroller.scrollLeft = selectedCard.offsetLeft - hourlyScroller.offsetLeft;
+        }
+      }
+    });
+
+    let midnightScrollTimeout;
+    hourlyScroller.addEventListener("scroll", () => {
+      window.clearTimeout(midnightScrollTimeout);
+      midnightScrollTimeout = window.setTimeout(() => {
+        const scrollerRect = hourlyScroller.getBoundingClientRect();
+        let nearestCard;
+        let nearestDistance = Number.POSITIVE_INFINITY;
+
+        hourlyScroller.querySelectorAll("[data-forecast-hour]").forEach((card) => {
+          const cardRect = card.getBoundingClientRect();
+          const distance = Math.abs(cardRect.left - scrollerRect.left);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestCard = card;
+          }
+        });
+
+        if (
+          nearestCard &&
+          nearestCard.dataset.forecastHour.endsWith("T00:00") &&
+          nearestCard.dataset.forecastHour !== forecastTimeInput.value
+        ) {
+          const [nextDate, nextTime] = nearestCard.dataset.forecastHour.split("T");
+          forecastDateSelect.value = nextDate;
+          forecastHourSelect.value = nextTime;
+          forecastTimeInput.value = nearestCard.dataset.forecastHour;
+          renderWeather(selectedAirport, latestWeatherData);
+        }
+      }, 120);
+    });
+  }
 }
 
 airportButtons.forEach((button) => {

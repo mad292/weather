@@ -1,7 +1,7 @@
 const airports = {
   MUC: { name: "München", latitude: 48.3538, longitude: 11.7861 },
-  DUS: { name: "Düsseldorf", latitude: 51.2895, longitude: 6.7668 },
   BER: { name: "Berlin Brandenburg", latitude: 52.3667, longitude: 13.5033 },
+  DUS: { name: "Düsseldorf", latitude: 51.2895, longitude: 6.7668 },
   HAM: { name: "Hamburg", latitude: 53.6331, longitude: 9.9882 },
   STR: { name: "Stuttgart", latitude: 48.6899, longitude: 9.22196 },
 };

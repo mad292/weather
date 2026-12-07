@@ -117,7 +117,7 @@ function formatDay(dateString) {
 
 function temperatureAlerts(temperature) {
   const alerts = [];
-  if (temperature >= 5) {
+  if (temperature >= 5.1) {
     alerts.push({ message: "Gas path cleaning", className: "alert-green" });
   }
   if (temperature < 0) {

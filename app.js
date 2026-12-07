@@ -189,11 +189,7 @@ function renderWeather(code, data) {
 
   const hourlyForecast = data.hourly.time
     .map((hour, index) => ({ hour, index }))
-    .filter(
-      ({ hour }) =>
-        hour.startsWith(`${date}T`) &&
-        (date !== forecastTimeInput.min.slice(0, 10) || hour >= forecastTimeInput.min),
-    )
+    .filter(({ hour }) => hour.startsWith(`${date}T`))
     .map(({ hour, index }) => {
       const hourLabel = hour.slice(-5);
       const [hourCondition, hourIcon] = weatherDescription(hourly.weather_code[index]);

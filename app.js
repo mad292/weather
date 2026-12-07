@@ -191,7 +191,7 @@ function renderWeather(code, data) {
       ? forecastTimeInput.min
       : `${date}T00:00`;
   const endDate = new Date(startHour);
-  endDate.setHours(endDate.getHours() + 48);
+  endDate.setHours(endDate.getHours() + 36);
   const endHour = toLocalDateTimeValue(endDate);
   let previousHourDate = "";
   const hourlyForecast = data.hourly.time

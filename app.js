@@ -190,10 +190,13 @@ function renderWeather(code, data) {
     date === forecastTimeInput.min.slice(0, 10)
       ? forecastTimeInput.min
       : `${date}T00:00`;
+  const endDate = new Date(startHour);
+  endDate.setHours(endDate.getHours() + 48);
+  const endHour = toLocalDateTimeValue(endDate);
   let previousHourDate = "";
   const hourlyForecast = data.hourly.time
     .map((hour, index) => ({ hour, index }))
-    .filter(({ hour }) => hour >= startHour && hour <= forecastTimeInput.max)
+    .filter(({ hour }) => hour >= startHour && hour <= endHour)
     .map(({ hour, index }) => {
       const hourLabel = hour.slice(-5);
       const hourDate = hour.slice(0, 10);

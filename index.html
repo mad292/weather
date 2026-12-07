@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flughafenwetter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="weather-app">
+      <header>
+        <p class="eyebrow">Wettervorhersage nach Uhrzeit</p>
+        <h1>Flughafenwetter</h1>
+      </header>
+
+      <nav class="airport-tabs" aria-label="Flughafen auswählen">
+        <button type="button" data-airport="MUC" aria-pressed="true">MUC</button>
+        <button type="button" data-airport="BER" aria-pressed="false">BER</button>
+        <button type="button" data-airport="DUS" aria-pressed="false">DUS</button>
+        <button type="button" data-airport="HAM" aria-pressed="false">HAM</button>
+        <button type="button" data-airport="STR" aria-pressed="false">STR</button>
+      </nav>
+
+      <div class="time-picker">
+        <label for="forecast-date">Datum</label>
+        <select id="forecast-date" aria-label="Vorhersagetag"></select>
+        <label for="forecast-hour">Uhrzeit</label>
+        <select id="forecast-hour" aria-label="Vorhersagestunde"></select>
+        <small class="refresh-note">Heute und Vorschau werden stündlich aktualisiert</small>
+        <input id="forecast-time" type="hidden" />
+      </div>
+
+      <section id="weather" class="weather" aria-live="polite">
+        <div class="loading">Wetterdaten werden geladen…</div>
+      </section>
+
+      <footer class="source">
+        Quelle: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo Forecast API</a>
+        · Modellvorhersage, keine direkte Flughafenmessung
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

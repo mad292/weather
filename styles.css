@@ -1,0 +1,413 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #07111f;
+  color: #f4f7fb;
+  scrollbar-gutter: stable;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(38, 126, 180, 0.28), transparent 38rem),
+    linear-gradient(145deg, #081526, #0d1d30);
+}
+
+.weather-app {
+  width: min(920px, calc(100% - 32px));
+  min-width: 0;
+  margin: 12px auto;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #83b9d7;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.airport-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.airport-tabs button {
+  min-height: 40px;
+  border: 1px solid rgba(173, 205, 226, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #b9cde0;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.airport-tabs button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.airport-tabs button[aria-pressed="true"] {
+  border-color: #72c6ea;
+  background: #72c6ea;
+  color: #07111f;
+}
+
+.time-picker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  border: 1px solid rgba(173, 205, 226, 0.16);
+  border-radius: 14px;
+  background: rgba(10, 27, 45, 0.78);
+  padding: 8px 12px;
+}
+
+.time-picker label {
+  color: #c9d9e7;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.time-picker input {
+  max-width: 100%;
+  border: 1px solid rgba(173, 205, 226, 0.24);
+  border-radius: 9px;
+  background: #10243a;
+  color: #f4f7fb;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.time-picker select {
+  max-width: 100%;
+  border: 1px solid rgba(173, 205, 226, 0.24);
+  border-radius: 9px;
+  background: #10243a;
+  color: #f4f7fb;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.refresh-note {
+  color: #91a7bb;
+  font-size: 0.7rem;
+}
+
+.source {
+  margin-top: 8px;
+  color: #91a7bb;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.source a {
+  color: #83b9d7;
+}
+
+.weather {
+  min-height: 0;
+  border: 1px solid rgba(173, 205, 226, 0.16);
+  border-radius: 24px;
+  background: rgba(10, 27, 45, 0.78);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.loading,
+.error {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  color: #aec0d2;
+  text-align: center;
+}
+
+.weather-now {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(173, 205, 226, 0.12);
+}
+
+.airport-name {
+  margin: 0 0 8px;
+  color: #9bb1c5;
+  font-size: 0.9rem;
+}
+
+.forecast-time-label {
+  margin: 0 0 10px;
+  color: #83b9d7;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.weather-alerts {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.weather-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.weather-alert span {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.alert-red {
+  background: #a92f3b;
+  color: #fff;
+}
+
+.alert-cold {
+  background: #8b5a24;
+  color: #fff;
+}
+
+.temperature {
+  margin: 0;
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  line-height: 0.82;
+  letter-spacing: -0.08em;
+}
+
+.condition {
+  margin: 12px 0 0;
+  color: #d8e8f4;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.weather-icon {
+  font-size: clamp(3rem, 8vw, 5rem);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.detail {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+  padding: 8px 10px;
+}
+
+.detail span {
+  display: block;
+  color: #91a7bb;
+  font-size: 0.68rem;
+  margin-bottom: 5px;
+}
+
+.detail strong {
+  font-size: 0.88rem;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  color: #d8e8f4;
+  font-size: 0.9rem;
+}
+
+.hourly-forecast {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+  scrollbar-color: #42637f transparent;
+  scrollbar-width: thin;
+}
+
+.hour-card {
+  display: grid;
+  flex: 0 0 78px;
+  justify-items: center;
+  gap: 4px;
+  border: 1px solid rgba(173, 205, 226, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #f4f7fb;
+  padding: 8px 4px;
+  font: inherit;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.hour-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.hour-card[aria-pressed="true"] {
+  border-color: #72c6ea;
+  background: rgba(114, 198, 234, 0.16);
+}
+
+.hour-card--cold {
+  border-color: rgba(255, 102, 112, 0.45);
+}
+
+.hour-card--cold[aria-pressed="true"] {
+  background: rgba(169, 47, 59, 0.35);
+}
+
+.hour-time,
+.hour-rain {
+  color: #91a7bb;
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.hour-icon {
+  font-size: 1.25rem;
+}
+
+.hour-card strong {
+  font-size: 0.9rem;
+}
+
+.hour-alert {
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.hour-alert.alert-red {
+  color: #ff9aa1;
+}
+
+.hour-alert.alert-cold {
+  color: #ffd08f;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.forecast-day {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.forecast-day .day {
+  color: #91a7bb;
+  font-size: 0.68rem;
+}
+
+.forecast-day .icon {
+  display: block;
+  margin: 5px 0;
+  font-size: 1.35rem;
+}
+
+.forecast-day .range {
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .time-picker {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .weather-now {
+    grid-template-columns: 1fr auto;
+  }
+
+  .details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .forecast {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .detail {
+    padding: 7px;
+  }
+}
+
+@media (max-height: 900px) {
+  .weather-app {
+    margin-block: 8px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+  }
+
+  .weather {
+    padding: 12px;
+  }
+
+  .weather-now {
+    padding-bottom: 10px;
+  }
+
+  .temperature {
+    font-size: clamp(3rem, 7vw, 5rem);
+  }
+
+  .weather-icon {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .details {
+    margin-block: 8px 12px;
+  }
+
+  .hourly-forecast {
+    margin-bottom: 12px;
+  }
+
+  .hour-card {
+    padding-block: 6px;
+  }
+}

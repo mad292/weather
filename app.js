@@ -206,6 +206,7 @@ function renderAllStations() {
       endDate.setHours(endDate.getHours() + 36);
       const endHour = toLocalDateTimeValue(endDate);
 
+      let previousHourDate = "";
       const hourlyCards = data.hourly.time
         .map((hour, index) => ({ hour, index }))
         .filter(({ hour }) => hour >= startHour && hour <= endHour)
@@ -213,7 +214,18 @@ function renderAllStations() {
           const hourTemperature = hourly.temperature_2m[index];
           const [, hourIcon] = weatherDescription(hourly.weather_code[index]);
           const hourAlerts = temperatureAlerts(hourTemperature);
+          const hourDate = hour.slice(0, 10);
+          const dayDivider =
+            previousHourDate && hourDate !== previousHourDate
+              ? `<div class="hour-day-divider">${new Intl.DateTimeFormat("de-DE", {
+                  weekday: "short",
+                  day: "numeric",
+                  month: "long",
+                }).format(new Date(`${hourDate}T12:00:00`))}</div>`
+              : "";
+          previousHourDate = hourDate;
           return `
+            ${dayDivider}
             <button
               class="hour-card ${hourTemperature < 5 ? "hour-card--cold" : ""}"
               type="button"

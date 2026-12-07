@@ -203,7 +203,8 @@ function renderAllStations() {
           ? forecastTimeInput.min
           : `${date}T00:00`;
       const endDate = new Date(startHour);
-      endDate.setHours(endDate.getHours() + 36);
+      endDate.setDate(endDate.getDate() + 1);
+      endDate.setHours(0, 0, 0, 0);
       const endHour = toLocalDateTimeValue(endDate);
 
       let previousHourDate = "";
@@ -313,7 +314,8 @@ function renderWeather(code, data) {
       ? forecastTimeInput.min
       : `${date}T00:00`;
   const endDate = new Date(startHour);
-  endDate.setHours(endDate.getHours() + 36);
+  endDate.setDate(endDate.getDate() + 1);
+  endDate.setHours(0, 0, 0, 0);
   const endHour = toLocalDateTimeValue(endDate);
   let previousHourDate = "";
   const hourlyForecast = data.hourly.time

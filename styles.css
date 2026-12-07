@@ -40,11 +40,7 @@ h1 {
 }
 
 .airport-tabs {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-  width: min(220px, 100%);
-  margin-bottom: 8px;
+  display: none;
 }
 
 .airport-tabs button {
@@ -124,6 +120,32 @@ h1 {
 
 .source a {
   color: #3b6ea8;
+}
+
+.station-block {
+  border: 1px solid #d7e2ec;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 30px rgba(64, 101, 139, 0.08);
+}
+
+.station-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #dce5ee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.station-temperature {
+  margin: 0;
+  color: #1f3557;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 0.95;
 }
 
 .weather {

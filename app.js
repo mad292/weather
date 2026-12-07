@@ -13,6 +13,7 @@ const forecastHourSelect = document.querySelector("#forecast-hour");
 const forecastTimeInput = document.querySelector("#forecast-time");
 let selectedAirport = "MUC";
 let latestWeatherData;
+let latestWeatherByAirport = {};
 let lastWeatherFetchAt = 0;
 let lastWeatherUpdatedAt;
 let hourlyRefreshTimeout;
@@ -137,33 +138,135 @@ function temperatureAlerts(temperature) {
 }
 
 async function loadWeather(code) {
-  const airport = airports[code];
   updateForecastWindow();
   lastWeatherFetchAt = Date.now();
   weatherContainer.innerHTML = '<div class="loading">Wetterdaten werden geladen…</div>';
 
-  const params = new URLSearchParams({
-    latitude: airport.latitude,
-    longitude: airport.longitude,
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
-    hourly: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,precipitation_probability,weather_code,wind_speed_10m",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-    timezone: "Europe/Berlin",
-    forecast_days: "4",
-  });
-
   try {
-    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    latestWeatherData = data;
+    const entries = await Promise.all(
+      Object.entries(airports).map(async ([airportCode, airport]) => {
+        const params = new URLSearchParams({
+          latitude: airport.latitude,
+          longitude: airport.longitude,
+          current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
+          hourly: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,precipitation_probability,weather_code,wind_speed_10m",
+          daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+          timezone: "Europe/Berlin",
+          forecast_days: "4",
+        });
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status} for ${airportCode}`);
+        return [airportCode, await response.json()];
+      }),
+    );
+    latestWeatherByAirport = Object.fromEntries(entries);
+    latestWeatherData = latestWeatherByAirport;
     lastWeatherUpdatedAt = new Date();
-    renderWeather(code, data);
+    renderAllStations();
   } catch (error) {
     weatherContainer.innerHTML =
       '<div class="error">Die Wetterdaten konnten nicht geladen werden.<br>Bitte prüfe deine Internetverbindung.</div>';
     console.error(error);
   }
+}
+
+function renderAllStations() {
+  updateForecastWindow();
+  if (!forecastTimeInput.value) {
+    weatherContainer.innerHTML =
+      '<div class="error">Für den Rest dieses Monats ist keine zukünftige Vorhersagestunde verfügbar.</div>';
+    return;
+  }
+
+  const [date, time] = forecastTimeInput.value.split("T");
+  const displayDate = new Intl.DateTimeFormat("de-DE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date(`${date}T12:00:00`));
+
+  const stationBlocks = Object.entries(airports)
+    .map(([code, airport]) => {
+      const data = latestWeatherByAirport[code];
+      if (!data) return "";
+
+      const hourIndex = data.hourly.time.indexOf(`${date}T${time}`);
+      if (hourIndex === -1) return "";
+
+      const hourly = data.hourly;
+      const temperature = hourly.temperature_2m[hourIndex];
+      const [condition, icon] = weatherDescription(hourly.weather_code[hourIndex]);
+      const alerts = temperatureAlerts(temperature);
+
+      const startHour =
+        date === forecastTimeInput.min.slice(0, 10)
+          ? forecastTimeInput.min
+          : `${date}T00:00`;
+      const endDate = new Date(startHour);
+      endDate.setHours(endDate.getHours() + 36);
+      const endHour = toLocalDateTimeValue(endDate);
+
+      const hourlyCards = data.hourly.time
+        .map((hour, index) => ({ hour, index }))
+        .filter(({ hour }) => hour >= startHour && hour <= endHour)
+        .map(({ hour, index }) => {
+          const hourTemperature = hourly.temperature_2m[index];
+          const [, hourIcon] = weatherDescription(hourly.weather_code[index]);
+          const hourAlerts = temperatureAlerts(hourTemperature);
+          return `
+            <button
+              class="hour-card ${hourTemperature < 5 ? "hour-card--cold" : ""}"
+              type="button"
+              data-airport="${code}"
+              data-forecast-hour="${hour}"
+              aria-pressed="${hour === `${date}T${time}`}"
+            >
+              <span class="hour-time">${hour.slice(-5)}</span>
+              <span class="hour-icon" aria-hidden="true">${hourIcon}</span>
+              <strong>${formatTemperature(hourTemperature)}°</strong>
+              <span class="hour-rain">${hourly.precipitation_probability[index]}% Regen</span>
+              ${hourAlerts.map(({ message, className }) => `<span class="hour-alert ${className}">${message}</span>`).join("")}
+            </button>
+          `;
+        })
+        .join("");
+
+      return `
+        <section class="station-block" aria-labelledby="station-${code}">
+          <div class="station-heading">
+            <div>
+              <p class="airport-name">${airport.name} · ${code}</p>
+              <h2 id="station-${code}" class="station-temperature">${formatTemperature(temperature)}°</h2>
+              <p class="condition">${condition}</p>
+            </div>
+            <div class="weather-icon" aria-hidden="true">${icon}</div>
+          </div>
+          ${
+            alerts.length
+              ? `<div class="weather-alerts">${alerts
+                  .map(
+                    ({ message, className }) =>
+                      `<div class="weather-alert ${className}">${message}<span>${formatTemperature(temperature)} °C um ${time} Uhr</span></div>`,
+                  )
+                  .join("")}</div>`
+              : ""
+          }
+          <div class="details">
+            <div class="detail"><span>Gefühlt</span><strong>${formatTemperature(hourly.apparent_temperature[hourIndex])}°C</strong></div>
+            <div class="detail"><span>Luftfeuchtigkeit</span><strong>${hourly.relative_humidity_2m[hourIndex]}%</strong></div>
+            <div class="detail"><span>Wind</span><strong>${Math.round(hourly.wind_speed_10m[hourIndex])} km/h</strong></div>
+            <div class="detail"><span>Niederschlag</span><strong>${hourly.precipitation[hourIndex]} mm</strong></div>
+            <div class="detail"><span>Regenrisiko</span><strong>${hourly.precipitation_probability[hourIndex]}%</strong></div>
+            <div class="detail"><span>Aktualisiert</span><strong>${new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" }).format(lastWeatherUpdatedAt)} Uhr</strong></div>
+          </div>
+          <h3 class="section-title">Stundenübersicht · ${displayDate}</h3>
+          <div class="hourly-forecast" aria-label="${airport.name} stündliche Vorhersage">${hourlyCards}</div>
+        </section>
+      `;
+    })
+    .join("");
+
+  weatherContainer.innerHTML = stationBlocks;
 }
 
 function renderWeather(code, data) {
@@ -352,8 +455,8 @@ airportButtons.forEach((button) => {
 
 function updateSelectedForecast() {
   forecastTimeInput.value = `${forecastDateSelect.value}T${forecastHourSelect.value}`;
-  if (latestWeatherData) {
-    renderWeather(selectedAirport, latestWeatherData);
+  if (Object.keys(latestWeatherByAirport).length) {
+    renderAllStations();
   } else {
     loadWeather(selectedAirport);
   }
@@ -364,12 +467,12 @@ forecastHourSelect.addEventListener("change", updateSelectedForecast);
 
 weatherContainer.addEventListener("click", (event) => {
   const hourButton = event.target.closest("[data-forecast-hour]");
-  if (!hourButton || !latestWeatherData) return;
+  if (!hourButton) return;
 
   const [date, time] = hourButton.dataset.forecastHour.split("T");
   forecastTimeInput.value = `${date}T${time}`;
   updateForecastWindow();
-  renderWeather(selectedAirport, latestWeatherData);
+  renderAllStations();
 });
 
 function scheduleHourlyRefresh() {

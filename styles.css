@@ -123,12 +123,12 @@ h1 {
 }
 
 .station-block {
-  border: 1px solid #d7e2ec;
+  border: 2px solid #bccddd;
   border-radius: 18px;
   background: #ffffff;
   padding: 16px;
-  margin-bottom: 14px;
-  box-shadow: 0 10px 30px rgba(64, 101, 139, 0.08);
+  margin-bottom: 22px;
+  box-shadow: 0 12px 34px rgba(64, 101, 139, 0.12);
 }
 
 .station-heading {

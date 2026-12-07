@@ -288,7 +288,7 @@ h1 {
 
 .hour-card {
   display: grid;
-  flex: 0 0 96px;
+  flex: 0 0 110px;
   min-height: 100%;
   justify-items: center;
   gap: 5px;

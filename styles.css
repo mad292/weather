@@ -274,7 +274,7 @@ h1 {
 
 .hourly-forecast {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
   margin-bottom: 16px;
   padding-bottom: 4px;
@@ -284,14 +284,14 @@ h1 {
 
 .hour-card {
   display: grid;
-  flex: 0 0 84px;
+  flex: 0 0 96px;
   justify-items: center;
-  gap: 4px;
+  gap: 5px;
   border: 1px solid rgba(5, 22, 77, 0.16);
   border-radius: 14px;
   background: #f3f5f8;
   color: #05164d;
-  padding: 8px 4px;
+  padding: 10px 6px;
   font: inherit;
   cursor: pointer;
   scroll-snap-align: start;
@@ -317,23 +317,23 @@ h1 {
 .hour-time,
 .hour-rain {
   color: #05164d;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   white-space: nowrap;
 }
 
 .hour-icon {
-  font-size: 1.25rem;
+  font-size: 1.45rem;
 }
 
 .hour-card strong {
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .hour-alert {
   width: 100%;
   border-radius: 6px;
-  padding: 3px 2px;
-  font-size: 0.58rem;
+  padding: 4px 3px;
+  font-size: 0.62rem;
   font-weight: 800;
   line-height: 1.15;
   white-space: normal;

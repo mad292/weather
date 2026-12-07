@@ -157,11 +157,13 @@ h1 {
   display: grid;
   grid-template-columns: minmax(280px, 38%) minmax(0, 62%);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .hourly-overview {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .airport-name {
@@ -280,11 +282,14 @@ h1 {
   padding-bottom: 4px;
   scrollbar-color: #42637f transparent;
   scrollbar-width: thin;
+  flex: 1;
+  align-items: stretch;
 }
 
 .hour-card {
   display: grid;
   flex: 0 0 96px;
+  min-height: 100%;
   justify-items: center;
   gap: 5px;
   border: 1px solid rgba(5, 22, 77, 0.16);

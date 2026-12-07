@@ -194,6 +194,11 @@ h1 {
   color: #fff;
 }
 
+.alert-green {
+  background: #2f7d4a;
+  color: #fff;
+}
+
 .alert-cold {
   background: #8b5a24;
   color: #fff;
@@ -314,6 +319,10 @@ h1 {
 
 .hour-alert.alert-red {
   color: #ff9aa1;
+}
+
+.hour-alert.alert-green {
+  color: #9ee2b3;
 }
 
 .hour-alert.alert-cold {

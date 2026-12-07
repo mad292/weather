@@ -115,6 +115,13 @@ function formatDay(dateString) {
   );
 }
 
+function formatTemperature(temperature) {
+  return new Intl.NumberFormat("de-DE", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(temperature);
+}
+
 function temperatureAlerts(temperature) {
   const alerts = [];
   if (temperature >= 5.1) {
@@ -220,11 +227,11 @@ function renderWeather(code, data) {
           type="button"
           data-forecast-hour="${hour}"
           aria-pressed="${index === hourIndex}"
-          aria-label="${hourLabel} Uhr: ${Math.round(temperature)} Grad, ${hourCondition}, Regenrisiko ${hourly.precipitation_probability[index]} Prozent${alertLabels ? `, ${alertLabels}` : ""}"
+          aria-label="${hourLabel} Uhr: ${formatTemperature(temperature)} Grad, ${hourCondition}, Regenrisiko ${hourly.precipitation_probability[index]} Prozent${alertLabels ? `, ${alertLabels}` : ""}"
         >
           <span class="hour-time">${hourLabel}</span>
           <span class="hour-icon" aria-hidden="true">${hourIcon}</span>
-          <strong>${Math.round(temperature)}°</strong>
+          <strong>${formatTemperature(temperature)}°</strong>
           <span class="hour-rain">${hourly.precipitation_probability[index]}% Regen</span>
           ${alerts.map(({ message, className }) => `<span class="hour-alert ${className}">${message}</span>`).join("")}
         </button>
@@ -239,8 +246,8 @@ function renderWeather(code, data) {
         <div class="forecast-day">
           <span class="day">${index === 0 ? "Heute" : formatDay(date)}</span>
           <span class="icon">${forecastIcon}</span>
-          <span class="range">${Math.round(data.daily.temperature_2m_max[index])}° /
-            ${Math.round(data.daily.temperature_2m_min[index])}°</span>
+          <span class="range">${formatTemperature(data.daily.temperature_2m_max[index])}° /
+            ${formatTemperature(data.daily.temperature_2m_min[index])}°</span>
         </div>
       `;
     })
@@ -253,7 +260,7 @@ function renderWeather(code, data) {
           <div>
             <p class="airport-name">${airport.name} · ${code}</p>
             <p class="forecast-time-label">${displayDate} · ${time} Uhr</p>
-            <p class="temperature">${Math.round(hourly.temperature_2m[hourIndex])}°</p>
+            <p class="temperature">${formatTemperature(hourly.temperature_2m[hourIndex])}°</p>
             <p class="condition">${condition}</p>
           </div>
           <div class="weather-icon" aria-hidden="true">${icon}</div>
@@ -263,13 +270,13 @@ function renderWeather(code, data) {
             ? `<div class="weather-alerts" role="status">${selectedAlerts
                 .map(
                   ({ message, className }) =>
-                    `<div class="weather-alert ${className}">${message}<span>${Math.round(selectedTemperature)} °C um ${time} Uhr</span></div>`,
+                    `<div class="weather-alert ${className}">${message}<span>${formatTemperature(selectedTemperature)} °C um ${time} Uhr</span></div>`,
                 )
                 .join("")}</div>`
             : ""
         }
         <div class="details">
-          <div class="detail"><span>Gefühlt</span><strong>${Math.round(hourly.apparent_temperature[hourIndex])}°C</strong></div>
+          <div class="detail"><span>Gefühlt</span><strong>${formatTemperature(hourly.apparent_temperature[hourIndex])}°C</strong></div>
           <div class="detail"><span>Luftfeuchtigkeit</span><strong>${hourly.relative_humidity_2m[hourIndex]}%</strong></div>
           <div class="detail"><span>Wind</span><strong>${Math.round(hourly.wind_speed_10m[hourIndex])} km/h</strong></div>
           <div class="detail"><span>Niederschlag</span><strong>${hourly.precipitation[hourIndex]} mm</strong></div>
